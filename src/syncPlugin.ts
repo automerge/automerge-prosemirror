@@ -30,6 +30,7 @@ export const syncPlugin = <T>({
         patchInfo,
       }) => {
         if (ignoreTr) return
+        if (!doc) return
         const tr = patchesToTr({
           adapter,
           path,
@@ -56,21 +57,31 @@ export const syncPlugin = <T>({
       if (transactions.length === 0) return undefined
 
       const docBefore = handle.doc()
+      if (!docBefore) return undefined
       const headsBefore = am.getHeads(docBefore as am.Doc<unknown>)
       const spansBefore = am.spans(docBefore as am.Doc<unknown>, path)
 
       // Apply transactions to the automerge doc
       ignoreTr = true
-      handle.change((doc: am.Doc<T>) => {
-        for (const tx of transactions) {
-          const spans = am.spans(doc, path)
-          pmToAm(adapter, spans, tx.steps, doc, tx.docs[0], path)
-        }
-      })
-      ignoreTr = false
+      let changeResult: void | Promise<void>
+      try {
+        changeResult = handle.change((doc: am.Doc<T>) => {
+          for (const tx of transactions) {
+            const spans = am.spans(doc, path)
+            pmToAm(adapter, spans, tx.steps, doc, tx.docs[0], path)
+          }
+        })
+      } finally {
+        ignoreTr = false
+      }
+      if (changeResult instanceof Promise) {
+        changeResult.catch(err => {
+          console.error("Error persisting Automerge change:", err)
+        })
+      }
 
-      //eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const docAfter = handle.doc()
+      if (!docAfter) return undefined
       const headsAfter = am.getHeads(docAfter as am.Doc<unknown>)
       const spansAfter = am.spans(docAfter as am.Doc<unknown>, path)
 

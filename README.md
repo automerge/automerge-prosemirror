@@ -18,9 +18,7 @@ This library provides a plugin which maps between Automerge documents and ProseM
 import { init } from "@automerge/prosemirror"
 
 // Obtain a DocHandle somehow
-const handle = repo.find("some-doc-url")
-// wait for the handle to be ready before continuing
-await handle.whenReady()
+const handle = await repo.find("some-doc-url")
 
 // This is the important part, we initialize the plugin with the handle and the path to the text field in the document
 // and we get back a schema, a ProseMirror document, and a plugin

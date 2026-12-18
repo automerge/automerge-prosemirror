@@ -5,8 +5,11 @@ import {
   DocHandle,
   DocHandleChangePayload,
 } from "@automerge/automerge-repo"
-//import { MessageChannelNetworkAdapter } from "@automerge/automerge-repo-network-messagechannel"
-import { PausableNetworkAdapter } from "./PausableNetworkAdapter"
+import {
+  SubductionBackend,
+  syncAll,
+} from "@automerge/automerge-repo-subduction"
+import { MessageChannelNetworkAdapter } from "@automerge/automerge-repo-subduction-network-messagechannel"
 import TabContainer from "./Tabs"
 import {
   MappedMarkSpec,
@@ -22,19 +25,60 @@ import { EditorState } from "prosemirror-state"
 // @ts-expect-error this is for debug
 window.A = Automerge
 
-const { port1: leftToRight, port2: rightToLeft } = new MessageChannel()
-
-const leftAdapter = new PausableNetworkAdapter(leftToRight)
+const leftBackend = new SubductionBackend({ syncPolicy: syncAll })
 const leftRepo = new Repo({
-  network: [leftAdapter],
+  backend: leftBackend,
 })
 
-const rightAdapter = new PausableNetworkAdapter(rightToLeft)
+const rightBackend = new SubductionBackend({ syncPolicy: syncAll })
 const rightRepo = new Repo({
-  network: [rightAdapter],
+  backend: rightBackend,
 })
 
-const leftHandle = leftRepo.create({ text: "" })
+let currentAdapters:
+  | {
+      left: MessageChannelNetworkAdapter
+      right: MessageChannelNetworkAdapter
+    }
+  | undefined
+
+function connectPeers() {
+  if (currentAdapters) return
+  const { port1: leftToRight, port2: rightToLeft } = new MessageChannel()
+  const left = new MessageChannelNetworkAdapter(leftToRight)
+  const right = new MessageChannelNetworkAdapter(rightToLeft)
+  leftBackend.addNetworkAdapter(left)
+  rightBackend.addNetworkAdapter(right)
+  currentAdapters = { left, right }
+}
+
+async function disconnectPeers() {
+  const adapters = currentAdapters
+  if (!adapters) return
+  currentAdapters = undefined
+  await Promise.all([
+    leftBackend.removeNetworkAdapter(adapters.left),
+    rightBackend.removeNetworkAdapter(adapters.right),
+  ])
+}
+
+let desiredConnected = true
+let connectionTransition = Promise.resolve()
+
+function setPeersConnected(shouldConnect: boolean) {
+  desiredConnected = shouldConnect
+  connectionTransition = connectionTransition.then(async () => {
+    if (desiredConnected && !currentAdapters) {
+      connectPeers()
+    } else if (!desiredConnected && currentAdapters) {
+      await disconnectPeers()
+    }
+  })
+}
+
+connectPeers()
+
+const leftHandle = await leftRepo.create({ text: "" })
 // @ts-expect-error this is for debug
 window.left = leftHandle
 
@@ -59,11 +103,7 @@ function Playground({ demoMode }: Props) {
   const [connected, setConnected] = useState(true)
 
   useEffect(() => {
-    if (!connected) {
-      leftAdapter.pause()
-    } else {
-      leftAdapter.resume()
-    }
+    setPeersConnected(connected)
   }, [connected])
 
   const sameSchema = (
@@ -201,13 +241,18 @@ function DebugEditor({
   schemaAdapter: SchemaAdapter
   debug?: boolean
 }) {
-  const [spans, setSpans] = useState(Automerge.spans(handle.doc(), path))
+  const [spans, setSpans] = useState(() => {
+    const doc = handle.doc()
+    return doc ? Automerge.spans(doc, path) : []
+  })
   useEffect(() => {
     if (!debug) {
       return
     }
     function listener(payload: DocHandleChangePayload<unknown>) {
-      setSpans(Automerge.spans(payload.doc, ["text"]))
+      if (payload.doc) {
+        setSpans(Automerge.spans(payload.doc, ["text"]))
+      }
     }
     handle.on("change", listener)
 

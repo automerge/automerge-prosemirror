@@ -16,6 +16,10 @@ export default defineConfig({
     plugins: () => [wasm()],
   },
 
+  optimizeDeps: {
+    exclude: ["@automerge/automerge", "@automerge/subduction"],
+  },
+
   // This is only necessary because we are using the local prosemirror build.
   // This leads to issues where multiple instances of prosemirror-model are
   // loaded, which breaks prosemirror. In a real application you don't need to

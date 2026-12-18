@@ -24,8 +24,8 @@ export default defineConfig({
           // allocations, and initializing this twice causes horrible breakage
           exclude: [
             "@automerge/prosemirror",
-            "@automerge/automerge-wasm",
-            "@automerge/automerge-wasm/bundler/bindgen_bg.wasm",
+            "@automerge/automerge",
+            "@automerge/subduction",
             "@syntect/wasm",
           ],
         },
