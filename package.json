@@ -2,10 +2,19 @@
   "name": "@automerge/prosemirror",
   "version": "0.2.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automerge/automerge-prosemirror.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "prettier": "prettier '**/*.{js,ts,tsx,json}' --check",
+    "prettier": "prettier '**/*.{js,mjs,ts,tsx,json}' --check",
     "build": "tsc -p ./tsconfig/tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "test:release": "node --test scripts/release.test.mjs",
     "cypress:open": "cypress open",
     "playground": "vite dev playground",
     "playground:build": "vite build playground",

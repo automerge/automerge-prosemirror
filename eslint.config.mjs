@@ -79,7 +79,7 @@ export default [
     "plugin:@typescript-eslint/recommended",
   ),
   {
-    ignores: ["eslint.config.mjs"],
+    ignores: ["eslint.config.mjs", "scripts/*.mjs"],
     plugins: {
       "@typescript-eslint": typescriptEslint,
     },
@@ -130,6 +130,19 @@ export default [
     },
     rules: {
       "automerge-slimport/enforce-automerge-slim-import": 2,
+    },
+  },
+  {
+    files: ["scripts/*.mjs"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+      ecmaVersion: "latest",
+      sourceType: "module",
+    },
+    rules: {
+      semi: [2, "never"],
     },
   },
 ]
