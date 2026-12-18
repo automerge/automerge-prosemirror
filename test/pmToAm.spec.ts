@@ -155,7 +155,7 @@ describe("when converting a ReplaceStep to a change", () => {
 
   it("should add a mark if the replace step does not match the text at the insertion point", () => {
     const { editor, doc } = makeDoc(["item "])
-    updateDoc(doc, editor.doc, [
+    const { updatedDoc } = updateDoc(doc, editor.doc, [
       new ReplaceStep(
         6,
         6,
@@ -166,7 +166,7 @@ describe("when converting a ReplaceStep to a change", () => {
         ),
       ),
     ])
-    const marks = am.marks(doc, ["text"])
+    const marks = am.marks(updatedDoc, ["text"])
     assert.deepStrictEqual(marks, [
       { start: 5, end: 6, name: "strong", value: true },
     ])
@@ -174,7 +174,7 @@ describe("when converting a ReplaceStep to a change", () => {
 
   it("should add link marks with serialized attributes", () => {
     const { editor, doc } = makeDoc(["item "])
-    updateDoc(doc, editor.doc, [
+    const { updatedDoc } = updateDoc(doc, editor.doc, [
       new ReplaceStep(
         6,
         6,
@@ -189,7 +189,7 @@ describe("when converting a ReplaceStep to a change", () => {
         ),
       ),
     ])
-    const marks = am.marks(doc, ["text"])
+    const marks = am.marks(updatedDoc, ["text"])
     assert.deepStrictEqual(marks, [
       {
         start: 5,
@@ -214,7 +214,7 @@ describe("when converting a ReplaceStep to a change", () => {
     const spans = am.spans(doc, ["text"])
     const pmDoc = pmDocFromSpans(basicSchemaAdapter, spans)
     const editor = EditorState.create({ schema, doc: pmDoc })
-    updateDoc(doc, editor.doc, [
+    const { updatedDoc } = updateDoc(doc, editor.doc, [
       new ReplaceStep(
         6,
         6,
@@ -225,7 +225,7 @@ describe("when converting a ReplaceStep to a change", () => {
         ),
       ),
     ])
-    const marks = am.marks(doc, ["text"])
+    const marks = am.marks(updatedDoc, ["text"])
     const marksByType: { [key: string]: am.Mark[] } = {}
     for (const mark of marks) {
       if (!marksByType[mark.name]) {
@@ -447,11 +447,11 @@ describe("when converting addMark steps to a change", () => {
       "item 2",
     ])
     // Add marks across the text of the two list items
-    updateDoc(doc, editor.doc, [
+    const { updatedDoc } = updateDoc(doc, editor.doc, [
       new AddMarkStep(3, 9, editor.schema.marks.strong.create()),
       new AddMarkStep(13, 19, editor.schema.marks.strong.create()),
     ])
-    const marks = am.marks(doc, ["text"])
+    const marks = am.marks(updatedDoc, ["text"])
     assert.deepStrictEqual(marks, [
       { start: 1, end: 14, name: "strong", value: true },
     ])

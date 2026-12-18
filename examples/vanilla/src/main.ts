@@ -7,16 +7,21 @@ import {
   pmDocFromSpans,
 } from "@automerge/prosemirror"
 import { DocHandle, Repo, isValidAutomergeUrl } from "@automerge/automerge-repo"
-import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-storage-indexeddb"
-import { BrowserWebSocketClientAdapter } from "@automerge/automerge-repo-network-websocket"
+import { SubductionBackend } from "@automerge/automerge-repo-subduction"
+import { IndexedDBStorageAdapter } from "@automerge/automerge-repo-subduction-storage-indexeddb"
+import { WebSocketNetworkAdapter } from "@automerge/automerge-repo-subduction-network-websocket"
 import { next as am } from "@automerge/automerge"
 import "prosemirror-example-setup/style/style.css"
 import "prosemirror-menu/style/menu.css"
 import "prosemirror-view/style/prosemirror.css"
 
 const repo = new Repo({
-  storage: new IndexedDBStorageAdapter("automerge"),
-  network: [new BrowserWebSocketClientAdapter("wss://sync.automerge.org")],
+  backend: new SubductionBackend({
+    storage: new IndexedDBStorageAdapter({ database: "automerge" }),
+    network: [
+      new WebSocketNetworkAdapter("wss://subduction.sync.inkandswitch.com"),
+    ],
+  }),
 })
 
 // The document we're going to edit
@@ -28,17 +33,16 @@ const docUrl = window.location.hash.slice(1)
 if (docUrl && isValidAutomergeUrl(docUrl)) {
   handle = await repo.find(docUrl)
 } else {
-  handle = repo.create({ text: "" })
+  handle = await repo.create({ text: "" })
   window.location.hash = handle.url
 }
-await handle.whenReady()
 
 const adapter = basicSchemaAdapter
 
 const view = new EditorView(document.querySelector("#editor"), {
   state: EditorState.create({
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    doc: pmDocFromSpans(adapter, am.spans(handle.docSync()!, ["text"])),
+    doc: pmDocFromSpans(adapter, am.spans(handle.doc()!, ["text"])),
     plugins: [
       ...exampleSetup({ schema: adapter.schema }),
       syncPlugin({ adapter, handle, path: ["text"] }),

@@ -1,10 +1,5 @@
 import * as am from "@automerge/automerge/slim"
 
-export interface DocHandle<T> {
-  docSync: () => am.Doc<T> | undefined
-  change: (fn: am.ChangeFn<T>) => void
-}
-
 export type BlockType = string
 
 export function isBlockMarker(obj: unknown): obj is BlockMarker {

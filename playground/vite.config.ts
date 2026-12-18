@@ -11,5 +11,9 @@ if (process.env.GITHUB_PAGES) {
 // https://vitejs.dev/config/
 export default defineConfig({
   base,
+  build: { target: "esnext" },
   plugins: [wasm(), topLevelAwait(), react()],
+  optimizeDeps: {
+    exclude: ["@automerge/automerge", "@automerge/subduction"],
+  },
 })

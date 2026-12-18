@@ -1,5 +1,5 @@
 import { AutomergeUrl } from "@automerge/automerge-repo"
-import { useDocHandle } from "@automerge/automerge-repo-react-hooks"
+import { useDocHandle } from "./repo.ts"
 import { useEffect, useRef } from "react"
 import { EditorState, Transaction } from "prosemirror-state"
 import { EditorView } from "prosemirror-view"

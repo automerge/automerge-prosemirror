@@ -43,10 +43,10 @@ export { syncPlugin, syncPluginKey } from "./syncPlugin.js"
  * import { init } from "automerge-prosemirror"
  * import { EditorState } from "prosemirror-state"
  *
- * const repo = new Repo({network: []})
- * const handle = repo.create({ items: [{ description: "Hello World" }] })
+ * const repo = new Repo()
+ * const handle = await repo.create({ items: [{ description: "Hello World" }] })
 
- * const { schema, pmDoc, plugin } = init(amDoc, ["items", 0, "description"])
+ * const { schema, pmDoc, plugin } = init(handle, ["items", 0, "description"])
  * const state = EditorState.create({ schema, doc: pmDoc, plugins: [plugin] })
  * ```
  *
@@ -55,15 +55,15 @@ export { syncPlugin, syncPluginKey } from "./syncPlugin.js"
  *
  * ```ts
  * import { Repo } from "@automerge/automerge-repo"
- * import { initPmDoc, SchemaAdapter } from "automerge-prosemirror"
+ * import { init, SchemaAdapter } from "automerge-prosemirror"
  * import { EditorState } from "prosemirror-state"
  *
- * const repo = new Repo({network: []})
- * const handle = repo.create({ items: [{ description: "Hello World" }] })
+ * const repo = new Repo()
+ * const handle = await repo.create({ items: [{ description: "Hello World" }] })
  *
  * // Create and pass the custom schema adapter
  * const adapter = new SchemaAdapter( ... )
- * const { schema, pmDoc, plugin } = init(amDoc, ["items", 0, "description"], { schemaAdapter: adapter })
+ * const { schema, pmDoc, plugin } = init(handle, ["items", 0, "description"], { schemaAdapter: adapter })
  *
  * const state = EditorState.create({ schema, doc: pmDoc, plugins: [plugin] })
  * ```
@@ -75,6 +75,9 @@ export function init(
 ): { schema: Schema; pmDoc: Node; plugin: Plugin } {
   const adapter = options?.schemaAdapter ?? basicSchemaAdapter
   const doc = handle.doc()
+  if (!doc) {
+    throw new Error("Document is not available on handle")
+  }
   const spans = A.spans(doc as A.Doc<unknown>, pathToTextField)
   const pmDoc = pmDocFromSpans(adapter, spans)
   const plugin = syncPlugin({ adapter, handle, path: pathToTextField })
