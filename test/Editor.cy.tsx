@@ -171,7 +171,7 @@ describe("<Editor />", () => {
           ])
 
         cy.wait(100)
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
           .then(() => am.marks(handle.doc()!, ["text"]))
           .should("deep.equal", [
             { name: "strong", value: true, start: 6, end: 11 },
@@ -203,7 +203,7 @@ describe("<Editor />", () => {
         )
         // Wait for a bit so automerge-repo gets a chance to run
         cy.wait(100)
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
           .then(() => am.marks(handle.doc()!, ["text"]))
           .should("deep.equal", [
             {

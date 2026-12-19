@@ -25,11 +25,10 @@ function App({ docUrl }: { docUrl: AutomergeUrl }) {
         state: EditorState.create({
           schema, // It's important that we use the schema from the mirror
           plugins: [...exampleSetup({ schema }), plugin],
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
           doc: pmDoc,
         }),
         dispatchTransaction: (tx: Transaction) => {
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           view!.updateState(view.state.apply(tx))
         },
       })

@@ -121,7 +121,9 @@ function readPackageVersion(contents, source) {
   try {
     pkg = JSON.parse(contents)
   } catch (error) {
-    throw new Error(`Could not parse ${source}: ${error.message}`)
+    throw new Error(`Could not parse ${source}: ${error.message}`, {
+      cause: error,
+    })
   }
   return parseVersion(pkg?.version)
 }

@@ -141,7 +141,11 @@ const basicSchema: MappedSchemaSpec = {
         isEmbed: true,
         attrParsers: {
           fromAutomerge: (block: BlockMarker) => ({
-            src: block.attrs.src?.toString() || null,
+            src: am.isImmutableString(block.attrs.src)
+              ? block.attrs.src.val || null
+              : typeof block.attrs.src === "string"
+                ? block.attrs.src || null
+                : null,
             alt: block.attrs.alt,
             title: block.attrs.title,
           }),
@@ -188,8 +192,7 @@ const basicSchema: MappedSchemaSpec = {
           getAttrs(dom: HTMLElement) {
             return {
               order: dom.hasAttribute("start")
-                ? // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                  +dom.getAttribute("start")!
+                ? +dom.getAttribute("start")!
                 : 1,
             }
           },
@@ -278,7 +281,7 @@ const basicSchema: MappedSchemaSpec = {
                   href: value.href || "",
                   title: value.title || "",
                 }
-              } catch (e) {
+              } catch {
                 console.warn("failed to parse link mark as JSON")
               }
             }

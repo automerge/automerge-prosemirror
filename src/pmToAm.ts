@@ -17,7 +17,7 @@ export default function (
   adapter: SchemaAdapter,
   spans: am.Span[],
   steps: Step[],
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   doc: any,
   pmDoc: Node,
   path: Prop[],
@@ -56,7 +56,7 @@ function oneStep(
   spans: am.Span[],
   stepId: string,
   step: Step,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   doc: any,
   pmDoc: Node,
   path: Prop[],
@@ -70,7 +70,6 @@ function oneStep(
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function replaceStep(
   adapter: SchemaAdapter,
   spans: am.Span[],
@@ -95,7 +94,6 @@ function replaceStep(
     }
     let { start, end } = amRange
     if (start > end) {
-      // eslint-disable-next-line @typescript-eslint/no-extra-semi
       ;[start, end] = [end, start]
     }
 
@@ -109,7 +107,7 @@ function replaceStep(
     )
 
     const marks = step.slice.content.firstChild.marks
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const length = step.slice.content.firstChild.text!.length
     reconcileMarks(adapter, doc, field, start, length, marks)
     return
@@ -125,7 +123,7 @@ function replaceStep(
 function replaceAroundStep(
   adapter: SchemaAdapter,
   step: ReplaceAroundStep,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   doc: any,
   pmDoc: Node,
   field: Prop[],
@@ -195,9 +193,7 @@ function applyAddMarkSteps(
   //console.log(groupedMarks)
 
   for (const mark of groupedMarks) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     automerge.mark(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       doc as any,
       field,
       { start: mark.range.start, end: mark.range.end, expand: mark.expand },
@@ -231,7 +227,7 @@ function removeMarkStep(
   }
   const markName = step.mark.type.name
   const expand = step.mark.type.spec.inclusive ? "both" : "none"
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   automerge.unmark(doc as any, field, { start, end, expand }, markName)
 }
 

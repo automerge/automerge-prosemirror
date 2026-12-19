@@ -21,7 +21,7 @@ export type TraversalEvent =
       type: "openTag"
       tag: string
       role: RenderRole
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       attrs?: { [key: string]: any }
     }
   | { type: "closeTag"; tag: string; role: RenderRole }
@@ -48,7 +48,7 @@ export function pmDocFromSpans(adapter: SchemaAdapter, spans: am.Span[]): Node {
   const events = traverseSpans(adapter, spans)
   type StackItem = {
     tag: string
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     attrs: { [key: string]: any }
     children: Node[]
   }
@@ -70,7 +70,6 @@ export function pmDocFromSpans(adapter: SchemaAdapter, spans: am.Span[]): Node {
         children: [],
       })
     } else if (event.type === "closeTag") {
-      //eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const { children, attrs, tag } = stack.pop()!
       const node = constructNode(adapter.schema, tag, attrs, children)
       stack[stack.length - 1].children.push(node)
@@ -105,13 +104,12 @@ export function pmDocFromSpans(adapter: SchemaAdapter, spans: am.Span[]): Node {
 function constructNode(
   schema: Schema,
   nodeName: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   attrs: { [key: string]: any },
   children: Node[],
 ): Node {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const knownAttrs: { [key: string]: any } = {}
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const unknownAttrs: { [key: string]: any } = {}
   let hasUnknownAttr = false
   for (const name of Object.keys(attrs)) {
@@ -275,7 +273,7 @@ export function* traverseNode(
       const cur = next.node
       if (cur.isText) {
         const marks = amMarksFromPmMarks(adapter, cur.marks)
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
         yield { type: "text", text: cur.text!, marks }
       } else {
         const maybeBlock = blockForNode(
@@ -510,7 +508,7 @@ function findExplicitChildren(node: Node): ExplicitChildren | null {
   if (numExplicitChildren > 0) {
     return {
       contentBeforeFirst: Fragment.from(contentBeforeFirst),
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
       first: firstExplicitChild!,
     }
   } else {
@@ -651,7 +649,7 @@ class TraverseState {
           yield this.pushNode(wrapping[i], null, "render-only")
         }
       }
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
       this.currentMatch = this.currentMatch.matchType(content)!
       yield blockEvent(this.adapter, block)
       yield { type: "leafNode", tag: content.name, role: "explicit" }
@@ -671,7 +669,6 @@ class TraverseState {
       yield { type: "closeTag", tag: node.name, role }
     }
     for (let j = i; j < newOuter.length; j++) {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const { type: next, attrs } = newOuter[j]!
       yield* this.fillBefore(next)
       yield this.pushNode(next, attrs, "render-only")
@@ -687,11 +684,10 @@ class TraverseState {
 
   pushNode(
     node: NodeType,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     attrs: { [key: string]: any } | null,
     role: RenderRole,
   ): TraversalEvent {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     this.currentMatch = this.currentMatch.matchType(node)!
     this.stack.push({ node, role, lastMatch: node.contentMatch })
     return { type: "openTag", tag: node.name, role, ...(attrs && { attrs }) }
@@ -707,7 +703,7 @@ class TraverseState {
         yield this.pushNode(wrapping[i], null, "render-only")
       }
     }
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     this.currentMatch = this.currentMatch.matchType(
       this.adapter.schema.nodes.text,
     )!
@@ -725,7 +721,7 @@ class TraverseState {
     const fill = this.currentMatch.fillBefore(Fragment.from(node.create()))
     if (fill != null) {
       yield* this.emitFragment(fill)
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
       this.currentMatch = this.currentMatch.matchFragment(fill)!
     }
   }
@@ -747,7 +743,7 @@ class TraverseState {
         yield { type: "openTag", tag: next.node.type.name, role: "render-only" }
         if (next.node.isText) {
           // TODO: Calculate marks
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
           yield { type: "text", text: next.node.text!, marks: {} }
           yield {
             type: "closeTag",
@@ -780,7 +776,7 @@ class TraverseState {
 
 type OuterNode = {
   type: NodeType
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   attrs: { [key: string]: any } | null
 }
 
@@ -788,7 +784,6 @@ function outerNodeTypes(
   adapter: SchemaAdapter,
   block: BlockMarker,
 ): OuterNode[] {
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const result: OuterNode[] = []
   for (const parent of block.parents) {
     const { outer, content, attrs } = nodesForBlock(adapter, parent.val, false)
@@ -994,7 +989,7 @@ function nodesForBlock(
 ): {
   outer: NodeType | null
   content: NodeType
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   attrs?: { [key: string]: any }
 } {
   const mapping = adapter.nodeMappings.find(m => m.blockName === blockType)

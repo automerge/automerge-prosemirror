@@ -193,7 +193,7 @@ function findDiff(
 ): { start: number; endA: number; endB: number } | null {
   let start = a.findDiffStart(b)
   if (start == null) return null
-  //eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
   let { a: endA, b: endB } = a.findDiffEnd(b)!
   if (endA < start && a.size < b.size) {
     if (

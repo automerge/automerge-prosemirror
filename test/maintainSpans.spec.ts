@@ -912,9 +912,7 @@ type Action =
       name: string
       value: am.MarkValue
     }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   | { type: "splitBlock"; index: number; value: { [key: string]: any } }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   | { type: "updateBlock"; index: number; value: { [key: string]: any } }
 
 function arbAction(doc: am.Doc<{ text: string }>): fc.Arbitrary<Action> {
