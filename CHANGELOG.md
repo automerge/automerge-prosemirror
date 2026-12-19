@@ -1,3 +1,22 @@
+## Unreleased
+
+## 0.3.0
+
+- Support `@automerge/automerge-repo` 3.x. The `DocHandle` interface now allows
+  `doc()` (and `DocHandleChangePayload.doc`) to return `undefined` and
+  `change()` to return a promise, matching the 3.x `DocHandle` while remaining
+  compatible with 2.x handles. `init()` now throws an error if the document is
+  not yet available on the handle, and `syncPlugin` handles asynchronous
+  `change()` rejections.
+- Update `@automerge/automerge` to `^3.6.0` and update ProseMirror dependencies
+  (`prosemirror-changeset` `^2.4.7`, `prosemirror-model` `^1.25.13`,
+  `prosemirror-state` `^1.4.4`, `prosemirror-transform` `^1.13.0`).
+- Remove unused runtime dependencies (`ordered-map`, `prosemirror-schema-basic`)
+  and move playground-only ProseMirror packages (`prosemirror-history`,
+  `prosemirror-schema-list`, `prosemirror-view`) to `devDependencies`.
+- Fix `unknownLeaf`'s `toDOM` spec in `SchemaAdapter` to return a valid
+  `DOMOutputSpec` (`<span data-unknown-leaf="true">`) instead of calling
+  `document.createTextNode(...)`.
 
 ## Pre-release (0.2.0-alpha.0) - 2025-08-06
 
