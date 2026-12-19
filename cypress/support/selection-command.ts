@@ -116,7 +116,7 @@ function getTextNode(el: Element, match?: string) {
   }
 
   let node: Node | null = walk.nextNode()
-  // eslint-disable-next-line no-constant-condition
+
   while (true) {
     if (node instanceof Text && node.wholeText.includes(match)) {
       return node
@@ -125,7 +125,6 @@ function getTextNode(el: Element, match?: string) {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function setBaseAndExtent(...args: any[]) {
   const document = args[0].ownerDocument
   document.getSelection().removeAllRanges()

@@ -261,7 +261,6 @@ export function amMarksFromPmMarks(
   adapter: SchemaAdapter,
   marks: readonly Mark[],
 ): { [key: string]: am.MarkValue } {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const result: { [key: string]: any } = {}
   marks.forEach(mark => {
     const markMapping = adapter.markMappings.find(

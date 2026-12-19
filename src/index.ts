@@ -71,7 +71,7 @@ export { syncPlugin, syncPluginKey } from "./syncPlugin.js"
 export function init(
   handle: DocHandle<unknown>,
   pathToTextField: A.Prop[],
-  options: { schemaAdapter: SchemaAdapter } | undefined = undefined,
+  options?: { schemaAdapter: SchemaAdapter },
 ): { schema: Schema; pmDoc: Node; plugin: Plugin } {
   const adapter = options?.schemaAdapter ?? basicSchemaAdapter
   const doc = handle.doc()

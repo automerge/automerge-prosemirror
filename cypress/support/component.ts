@@ -29,7 +29,7 @@ declare global {
   namespace Cypress {
     interface Chainable {
       mount: typeof mount
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       selection(fn: (query: JQuery<any>) => void): Chainable<Element>
       setSelection(query: string, endQuery?: string): Chainable<Element>
       setCursor(query: string, atStart?: boolean): Chainable<Element>

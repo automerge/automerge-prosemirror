@@ -3660,7 +3660,7 @@ function assertTraversalEqual(
         try {
           assert.deepStrictEqual(event, expected[i])
           return true
-        } catch (e) {
+        } catch {
           return false
         }
       })

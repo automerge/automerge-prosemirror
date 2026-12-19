@@ -25,7 +25,7 @@ export function patchSpans(
     } else {
       const index = patch.path[atPath.length]
       if (typeof index !== "number") {
-        console.error(`Invalid path: ${patch.path}`)
+        console.error(`Invalid path: ${JSON.stringify(patch.path)}`)
         throw new Error("Invalid path: expected number when patching spans")
       }
       const block = findBlockAtCharIdx(spans, index)
@@ -311,7 +311,8 @@ function deleteSpans(spans: am.Span[], patch: am.DelPatch): void {
             }),
           )
           i++
-          ;((textPos += startOffset), (deleteCount += endOffset - startOffset))
+          textPos += startOffset
+          deleteCount += endOffset - startOffset
         } else if (startOffset > 0) {
           deleteCount += span.value.length - startOffset
           // Truncate the end of the span
@@ -359,16 +360,16 @@ export function applyBlockPatch(
   const pathInBlock = patch.path.slice(parentPath.length + 1)
   if (patch.action === "put") {
     const target = resolveTarget(block, pathInBlock.slice(0, -1))
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const key = patch.path[patch.path.length - 1]
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     target[key] = deepCopy(patch.value)
   } else if (patch.action === "insert") {
     const target = resolveTarget(block, pathInBlock.slice(0, -2))
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const insertAt = pathInBlock.pop()! as number
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const prop = pathInBlock.pop()!
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
@@ -379,13 +380,13 @@ export function applyBlockPatch(
     arr.splice(insertAt, 0, ...deepCopy(patch.values))
   } else if (patch.action === "splice") {
     const target = resolveTarget(block, pathInBlock.slice(0, -2))
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const insertAt = pathInBlock.pop()! as number
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const prop = pathInBlock.pop()!
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const before: string = target![prop] as string
     const after =
       before.slice(0, insertAt) + patch.value + before.slice(insertAt)
@@ -394,7 +395,7 @@ export function applyBlockPatch(
     target[prop] = after
   } else if (patch.action === "del") {
     const target = resolveTarget(block, pathInBlock.slice(0, -1))
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+
     const key = patch.path[patch.path.length - 1]
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
@@ -506,9 +507,8 @@ export function findBlockAtCharIdx(
 }
 
 function marksEqual(
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   marks1: { [key: string]: any } | undefined,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   marks2: { [key: string]: any } | undefined,
 ): boolean {
   if (marks1 === marks2) {

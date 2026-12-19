@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": {
+    "typeAware": true
+  },
+  "plugins": ["typescript"],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/*.d.ts",
+    "**/*.config.ts",
+    "**/fuzz.ts",
+    "examples",
+    "dist/**",
+    "playground/**"
+  ],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "varsIgnorePattern": "^_",
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/no-floating-promises": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@automerge/automerge",
+                "message": "Import from @automerge/automerge/slim instead of @automerge/automerge"
+              },
+              {
+                "name": "@automerge/automerge-repo",
+                "message": "Import from @automerge/automerge-repo/slim instead of @automerge/automerge-repo"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@automerge/automerge/*",
+                  "!@automerge/automerge/slim",
+                  "!@automerge/automerge/slim/*"
+                ],
+                "message": "Import from @automerge/automerge/slim instead of @automerge/automerge"
+              },
+              {
+                "group": [
+                  "@automerge/automerge-repo/*",
+                  "!@automerge/automerge-repo/slim",
+                  "!@automerge/automerge-repo/slim/*"
+                ],
+                "message": "Import from @automerge/automerge-repo/slim instead of @automerge/automerge-repo"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

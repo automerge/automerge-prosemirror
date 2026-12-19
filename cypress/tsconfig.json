@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": ["es5", "dom"],
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
     "types": ["cypress", "node"]
   },
   "include": ["**/*.ts"]
