@@ -681,9 +681,9 @@ describe("the patchSpans function", () => {
     assert.deepStrictEqual(patched, spansAfter)
   })
 
-  it("should handle any kind of patch", function () {
+  it("should handle any kind of patch", async function () {
     this.timeout(0)
-    fc.assert(
+    await fc.assert(
       fc.property(scenario(), ({ spansBefore, spansAfter, patches }) => {
         const updatedSpans = deepCopy(spansBefore)
         for (const patch of patches) {
@@ -700,35 +700,37 @@ describe("the patchSpans function", () => {
       }),
       {
         numRuns: process.env.CI ? 10 : 100,
-        reporter: out => {
-          if (out.failed) {
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            console.log(
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-              `actions: ${JSON.stringify(out.counterexample![0].actions)}`,
-            )
-            console.log("reproducing test case: \n")
-            console.log("const spansBefore: am.Span[] = [")
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            for (const span of out.counterexample![0].spansBefore) {
-              console.log("  ", JSON.stringify(span), ",")
-            }
-            console.log("]")
-            console.log("const spansAfter: am.Span[] = [")
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            for (const span of out.counterexample![0].spansAfter) {
-              console.log("  ", JSON.stringify(span), ",")
-            }
-            console.log("]")
-            console.log("const patches: am.Patch[] = [")
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            for (const patch of out.counterexample![0].patches) {
-              console.log(JSON.stringify(patch), ",")
-            }
-            console.log("]")
-            throw new Error("failed")
-          }
-        },
+        plugins: [
+          () => ({
+            onAllRunsComplete: out => {
+              if (out.failed && out.counterexample) {
+                console.log(
+                  `actions: ${JSON.stringify(out.counterexample[0].actions)}`,
+                )
+                console.log("reproducing test case: \n")
+                console.log("const spansBefore: am.Span[] = [")
+
+                for (const span of out.counterexample[0].spansBefore) {
+                  console.log("  ", JSON.stringify(span), ",")
+                }
+                console.log("]")
+                console.log("const spansAfter: am.Span[] = [")
+
+                for (const span of out.counterexample[0].spansAfter) {
+                  console.log("  ", JSON.stringify(span), ",")
+                }
+                console.log("]")
+                console.log("const patches: am.Patch[] = [")
+
+                for (const patch of out.counterexample[0].patches) {
+                  console.log(JSON.stringify(patch), ",")
+                }
+                console.log("]")
+                throw new Error("failed")
+              }
+            },
+          }),
+        ],
       },
     )
   })
