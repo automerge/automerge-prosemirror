@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "typescript": "^7.1.2",
-    "vite": "^5.0.8"
+    "vite": "^8.4.4"
   },
   "dependencies": {
     "@automerge/automerge": "^3.6.0",
@@ -24,6 +24,6 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-transform": "^1.13.0",
     "prosemirror-view": "^1.44.4",
-    "vite-plugin-wasm": "^3.3.0"
+    "vite-plugin-wasm": "^3.6.0"
   }
 }

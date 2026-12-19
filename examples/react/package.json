@@ -27,10 +27,10 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^4.2.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
     "typescript": "^7.1.2",
-    "vite": "^5.1.6",
-    "vite-plugin-wasm": "^3"
+    "vite": "^8.4.4",
+    "vite-plugin-wasm": "^3.6.0"
   }
 }
