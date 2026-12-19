@@ -43,7 +43,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "chai": "^6.3.0",
-    "cypress": "^13.6.3",
+    "cypress": "^16.6.0",
     "diff": "^9.0.0",
     "fast-check": "^5.0.1",
     "lucide-react": "^1.94.0",
