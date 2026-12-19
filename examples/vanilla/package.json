@@ -19,11 +19,11 @@
     "@automerge/automerge-repo-subduction-network-websocket": "^3.0.0",
     "@automerge/automerge-repo-subduction-storage-indexeddb": "^3.0.0",
     "@automerge/prosemirror": "file://../../",
-    "prosemirror-example-setup": "^1.2.2",
-    "prosemirror-model": "^1.21.0",
-    "prosemirror-state": "^1.4.3",
-    "prosemirror-transform": "^1.9.0",
-    "prosemirror-view": "^1.33.6",
+    "prosemirror-example-setup": "^1.2.4",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.13.0",
+    "prosemirror-view": "^1.44.4",
     "vite-plugin-wasm": "^3.3.0"
   }
 }
