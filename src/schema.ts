@@ -93,7 +93,7 @@ export class SchemaAdapter {
       attrs: { isAmgBlock: { default: true }, unknownBlock: { default: null } },
       group: "inline",
       toDOM() {
-        return document.createTextNode("u{fffc}")
+        return ["span", { "data-unknown-leaf": "true" }, "\ufffc"]
       },
     }
 
