@@ -115,7 +115,7 @@ function Playground({ demoMode }: Props) {
     />
   )
 
-  let content: JSX.Element
+  let content: React.JSX.Element
   if (demoMode) {
     content = sameSchema
   } else {
