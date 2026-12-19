@@ -1,6 +1,6 @@
 import { Editor } from "../playground/src/Editor.js"
 import { next as am } from "@automerge/automerge"
-import { mount } from "cypress/react18"
+import { mount } from "cypress/react"
 import "../playground/src/playground.css"
 import { Repo, DocHandle } from "@automerge/automerge-repo"
 import { basicSchemaAdapter } from "../src/basicSchema.js"
