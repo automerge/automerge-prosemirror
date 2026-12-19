@@ -19,8 +19,7 @@ export type BlockDef = {
 }
 
 export type TextSpanDef =
-  | string
-  | { text: string; marks?: { [key: string]: am.MarkValue } }
+  string | { text: string; marks?: { [key: string]: am.MarkValue } }
 
 export function docFromBlocksNotation(
   notation: (TextSpanDef | BlockDef)[],
