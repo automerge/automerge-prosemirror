@@ -39,7 +39,7 @@ declare global {
   }
 }
 
-import "./selection-command"
+import "./selection-command.js"
 //require("./selection-command")
 
 Cypress.Commands.add("mount", mount)

@@ -728,8 +728,7 @@ class TraverseState {
 
   *emitFragment(fragment: Fragment): IterableIterator<TraversalEvent> {
     type Event =
-      | { type: "open"; node: Node }
-      | { type: "close"; node: NodeType }
+      { type: "open"; node: Node } | { type: "close"; node: NodeType }
     const toProcess: Event[] = []
     for (let i = fragment.childCount - 1; i >= 0; i--) {
       toProcess.push({ type: "open", node: fragment.child(i) })
